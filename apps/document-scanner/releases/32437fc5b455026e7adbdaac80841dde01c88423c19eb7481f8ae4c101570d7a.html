@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Сканер</title><style>*{box-sizing:border-box}html{background:#f4f6f1;color:#193730;font:16px/1.45 Roboto,"Segoe UI",sans-serif}body{margin:0}header,main{max-width:620px;margin:auto}header,.heading,.doc-head,.row{display:flex;align-items:center;justify-content:space-between}header{padding:14px 18px;border-bottom:1px solid #d5ded6}.brand{font-weight:750;font-size:21px;display:flex;align-items:center;gap:8px}.brand-icon{font:normal 23px/32px sans-serif;background:#19493f;color:#d4eda4;border-radius:10px;width:32px;text-align:center}main{padding:18px 16px 30px}h1,h2,p{margin:0}h1{font-size:clamp(28px,6.8vw,40px);line-height:1.13;letter-spacing:-.04em}h2{font-size:24px;letter-spacing:-.035em;line-height:1.25}p{color:#4b625b;margin:10px 0 16px}.hero{padding:20px 21px 16px;background:#133e35;border-radius:24px;color:white;overflow:hidden}.hero p{color:#d2e3d7;max-width:410px}.illustration{height:92px;display:flex;align-items:center;margin-bottom:12px}.frame{width:93px;height:76px;position:relative;display:grid;place-items:center}.frame i{position:absolute;width:14px;height:14px;border:2px solid #a9deb0}.frame i:nth-child(1){top:0;left:0;border-bottom:0;border-right:0}.frame i:nth-child(2){top:0;right:0;border-bottom:0;border-left:0}.frame i:nth-child(3){bottom:0;left:0;border-top:0;border-right:0}.frame i:nth-child(4){bottom:0;right:0;border-top:0;border-left:0}.sheet{background:#e8f4ce;width:47px;height:60px;transform:rotate(-8deg);border-radius:3px;box-shadow:4px 5px 0 #092e26;padding:12px 7px}.sheet b,.sheet em{display:block;background:#7d9c7d;height:2px;margin:5px 0}.sheet b{width:16px;height:4px;background:#315b44}.sheet em:last-child{width:20px}.beam{position:absolute;width:108%;height:2px;background:#b7ee85;box-shadow:0 0 9px #aee48a;top:50%}button,input{font:inherit}button{font-weight:600;min-height:46px;color:#1b4339;border:1px solid #becfc3;border-radius:13px;background:#fff;padding:9px 16px;cursor:pointer}button:disabled{opacity:.5}.primary{background:#185447;border-color:#185447;color:white}.hero .primary{background:#ceef9e;color:#173c30;border:0}.hero button,.row button,#exports button,#accept,#check{width:100%}.on-dark{color:#ecf5e8;background:transparent;border-color:#50786a;margin-top:8px}.plain{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}.doc-head{margin:25px 0 12px}.doc-head span,label,#empty,small{font-size:14px;color:#52675e}#empty{padding:18px;border:1px dashed #b6c6b8;border-radius:15px}ol{list-style:none;padding:0;margin:0}li{display:flex;align-items:center;padding:8px;background:#fff;margin:7px 0;border-radius:12px;border:1px solid #d4dfd4;gap:10px}li img{width:45px;height:56px;object-fit:contain;background:#eef0e9;border-radius:5px}li span{flex:1}li button{padding:5px 10px}.row{gap:9px;margin:10px 0}.row button{flex:1}label{display:block;margin:14px 0 4px}input:not([type=file]){width:100%;padding:10px 13px;border:1px solid #aebfb4;border-radius:11px;background:white;color:#193730}#exports button{margin-top:8px}#message{font-weight:600;margin-bottom:4px;color:#235841}#view,#editFrame{background:#0c1e19;border-radius:15px;overflow:hidden;position:relative;margin:10px auto;max-height:62vh}#view{height:55vh}video,#outline{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}#crop{display:block;width:100%;height:52vh;touch-action:none}#cameraHint{text-align:center;min-height:24px}.heading{gap:8px}button:focus-visible,input:focus-visible{outline:3px solid #477f5c;outline-offset:2px}[hidden]{display:none!important}
+
+#historyButton,#scan>button{width:100%;margin-top:10px}
+#historyList li{padding:0}
+#historyList button{width:100%;text-align:left;border:0;background:transparent;padding:12px 14px}
+#historyList strong,#historyList small{display:block;overflow-wrap:anywhere}
+#historyList small{font-weight:400;margin-top:3px}
+#scanTitle{min-width:0;overflow-wrap:anywhere}
+#scanImages img{display:block;max-width:100%;max-height:70vh;margin:12px auto}
+</style></head>
+<body><header><div class="brand"><i class="brand-icon" aria-hidden="true">▤</i> Сканер</div><button id="versions" class="plain">Обновления</button></header>
+<main><section id="home"><div class="hero"><div class="illustration" aria-hidden="true"><div class="frame"><i></i><i></i><i></i><i></i><div class="sheet"><b></b><em></em><em></em><em></em></div><div class="beam"></div></div></div>
+<h1>Сканер документов</h1><p>Наведите камеру на лист. Сканер найдёт края и сделает снимок.</p>
+<button class="primary" id="start">Открыть камеру</button><button class="on-dark" id="import">Выбрать фото</button></div>
+<button id="historyButton">История сканов</button>
+<div class="doc-head"><h2>Ваш документ</h2><span id="count"></span></div><div id="empty">Снятые страницы появятся здесь.</div><ol id="pages"></ol>
+<div id="exports" hidden><label for="name">Имя PDF</label><input id="name" maxlength="70" autocomplete="off"><button class="primary" id="save">Сохранить в загрузки</button><button id="share">Поделиться PDF</button><button id="new" class="plain">Начать новый документ</button></div></section>
+<section id="capture" hidden><div class="heading"><h2>Съёмка</h2><button class="plain" id="closeCam">Закрыть</button></div><div id="view"><video autoplay muted playsinline></video><canvas id="outline"></canvas></div><p id="cameraHint" role="status"></p><div class="row"><button id="auto" aria-pressed="true">Автосъёмка</button><button class="primary" id="shutter">Снять</button></div></section>
+<section id="edit" hidden><div class="heading"><h2>Края страницы</h2><button class="plain" id="cancelEdit">Отмена</button></div><p>Перетащите углы рамки к краям листа.</p><div id="editFrame"><canvas id="crop" aria-label="Рамка обрезки"></canvas></div><div class="row"><button id="whole">Весь кадр</button><button id="rotate">Повернуть</button></div><button class="primary" id="accept">Добавить страницу</button></section>
+<section id="history" hidden><div class="heading"><h2>История сканов</h2><button class="plain" id="historyClose">Закрыть</button></div><p id="historyStatus" role="status"></p><ol id="historyList"></ol></section>
+<section id="scan" hidden><div class="heading"><h2 id="scanTitle"></h2><button class="plain" id="scanBack">Назад</button></div><p id="scanDate"></p><div id="scanImages"></div><button class="primary" id="scanSave">Сохранить в загрузки</button><button id="scanShare">Поделиться PDF</button><button class="plain" id="scanDelete">Удалить из истории</button></section>
+<section id="workshop" hidden><div class="heading"><h2>Обновления</h2><button class="plain" id="backHome">Закрыть</button></div><p id="version"></p><p>Новые функции загружаются при открытии приложения с интернетом. Сохранённая версия работает и без сети.</p><button id="check" class="primary">Проверить обновления</button></section>
+<p id="message" role="status" aria-live="polite"></p></main><input type="file" id="file" accept="image/*" hidden>
+<script>'use strict';
+const Engine = (function () {
+  const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  const cross = (a,b,c) => (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+  const rect = () => [{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}];
+  function hull(points) {
+    points.sort((a,b)=>a.x-b.x || a.y-b.y);
+    function chain(list) {
+      const out=[];
+      for(const p of list) {
+        while(out.length>=2 && cross(out[out.length-2],out[out.length-1],p)<=0) out.pop();
+        out.push(p);
+      }
+      out.pop(); return out;
+    }
+    const a=chain(points);return a.concat(chain(points.reverse()));
+  }
+  function area(q) {
+    return q.reduce((n,p,i)=>n+p.x*q[(i+1)%q.length].y-p.y*q[(i+1)%q.length].x,0)/2;
+  }
+  function detect(rgba,w,h) {
+    const n=w*h, gray=new Uint8Array(n), hist=new Int32Array(256);
+    let sum=0;
+    for(let i=0;i<n;i++) {
+      const p=i*4, v=(rgba[p]*77+rgba[p+1]*150+rgba[p+2]*29)>>8;
+      gray[i]=v;hist[v]++;sum+=v;
+    }
+    let count=0,left=0,threshold=0,best=0;
+    for(let i=0;i<255;i++){
+      count+=hist[i];left+=hist[i]*i;
+      if(!count || count===n) continue;
+      const diff=left/count-(sum-left)/(n-count),score=count*(n-count)*diff*diff;
+      if(score>best){best=score;threshold=i;}
+    }
+    if(!best) return null;
+    let winner=null, scoreBest=0;
+    const queue=new Int32Array(n);
+    for(const delta of [0,18,-18]){
+      const mask=new Uint8Array(n),t=Math.max(0,Math.min(254,threshold+delta));
+      for(let i=0;i<n;i++)mask[i]=gray[i]>t?1:0;
+      for(let seed=0;seed<n;seed++){
+        const color=mask[seed];if(color===2) continue;
+        let head=0,end=1,clipped=false;queue[0]=seed;mask[seed]=2;
+        while(head<end){
+          const j=queue[head++],x=j%w,y=(j/w)|0;
+          if(!x || !y || x===w-1 || y===h-1)clipped=true;
+          if(x && mask[j-1]===color){mask[j-1]=2;queue[end++]=j-1;}
+          if(x<w-1 && mask[j+1]===color){mask[j+1]=2;queue[end++]=j+1;}
+          if(y && mask[j-w]===color){mask[j-w]=2;queue[end++]=j-w;}
+          if(y<h-1 && mask[j+w]===color){mask[j+w]=2;queue[end++]=j+w;}
+        }
+        if(clipped || end<n*.065)continue;
+        const lo=new Int32Array(h).fill(w),hi=new Int32Array(h).fill(-1);
+        for(let i=0;i<end;i++){const j=queue[i],x=j%w,y=(j/w)|0;if(x<lo[y])lo[y]=x;if(x>hi[y])hi[y]=x;}
+        const sides=[];for(let y=0;y<h;y++)if(hi[y]>=0){sides.push({x:lo[y],y},{x:hi[y],y});}
+        let q=hull(sides),original=area(q);
+        while(q.length>4){
+          let k=0,least=Infinity;
+          for(let i=0;i<q.length;i++){const a=cross(q[(i+q.length-1)%q.length],q[i],q[(i+1)%q.length]);if(a<least){least=a;k=i;}}
+          q.splice(k,1);
+        }
+        const size=area(q);
+        if(q.length!==4 || size<n*.085 || size>n*.94 || size/original<.90 || end/size<.55)continue;
+        let support=0,valid=true;
+        for(let i=0;i<4;i++){
+          const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],len=dist(a,b);
+          if(len<Math.min(w,h)*.15 || cross(a,b,c)/(len*dist(b,c))<.32){valid=false;break;}
+          const nx=(a.y-b.y)/len,ny=(b.x-a.x)/len;
+          let good=0;
+          for(let s=1;s<=12;s++){
+            const t=s/13,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;
+            function sample(d){return gray[Math.max(0,Math.min(h-1,Math.round(y+ny*d)))*w+Math.max(0,Math.min(w-1,Math.round(x+nx*d)))];}
+            if((sample(2)-sample(-2))*(color?1:-1)>9)good++;
+          }
+          if(good<5){valid=false;break;}support+=good;
+        }
+        const score=size*support;
+        if(!valid || score<=scoreBest)continue;
+        let k=0;for(let i=1;i<4;i++)if(q[i].x+q[i].y<q[k].x+q[k].y)k=i;
+        winner=[0,1,2,3].map(i=>({x:q[(i+k)%4].x/(w-1),y:q[(i+k)%4].y/(h-1)}));scoreBest=score;
+      }
+    }
+    return winner;
+  }
+  function warp(source,q,maxEdge){
+    const sw=source.width,sh=source.height;
+    const p=q.map(v=>({x:v.x*(sw-1),y:v.y*(sh-1)}));
+    const maxW=Math.max(dist(p[0],p[1]),dist(p[3],p[2])),maxH=Math.max(dist(p[0],p[3]),dist(p[1],p[2]));
+    const scale=Math.min(1,maxEdge/Math.max(maxW,maxH));
+    const w=Math.max(2,Math.round(maxW*scale)),h=Math.max(2,Math.round(maxH*scale));
+    const out=document.createElement('canvas');out.width=w;out.height=h;
+    const ctx=out.getContext('2d'), target=ctx.createImageData(w,h),dst=target.data;
+    const src=source.getContext('2d').getImageData(0,0,sw,sh).data;
+    const [a,b,c,d]=p, dx1=b.x-c.x,dx2=d.x-c.x,dy1=b.y-c.y,dy2=d.y-c.y;
+    const dx3=a.x-b.x+c.x-d.x,dy3=a.y-b.y+c.y-d.y,den=dx1*dy2-dx2*dy1;
+    const g=(dx3*dy2-dx2*dy3)/den,k=(dx1*dy3-dx3*dy1)/den;
+    const ax=b.x-a.x+g*b.x,bx=d.x-a.x+k*d.x,ay=b.y-a.y+g*b.y,by=d.y-a.y+k*d.y;
+    for(let y=0;y<h;y++){
+      const v=y/(h-1);
+      for(let x=0;x<w;x++){
+        const u=x/(w-1),z=1/(g*u+k*v+1);
+        const px=Math.min(sw-1,Math.max(0,(ax*u+bx*v+a.x)*z)),py=Math.min(sh-1,Math.max(0,(ay*u+by*v+a.y)*z));
+        const ix=px|0,iy=py|0,lx=Math.min(ix+1,sw-1),ly=Math.min(iy+1,sh-1);
+        const at=(iy*sw+ix)*4,rt=(iy*sw+lx)*4,bl=(ly*sw+ix)*4,br=(ly*sw+lx)*4;
+        const fx=px-ix,fy=py-iy,i=(y*w+x)*4;
+        for(let ch=0;ch<3;ch++)dst[i+ch]=(src[at+ch]*(1-fx)+src[rt+ch]*fx)*(1-fy)+(src[bl+ch]*(1-fx)+src[br+ch]*fx)*fy;
+        dst[i+3]=255;
+      }
+    }
+    ctx.putImageData(target,0,0);return out;
+  }
+  function pdf(pages){
+    const chunks=[],offsets=[0];let pos=0;const encoder=new TextEncoder();
+    function add(s){const d=typeof s==='string'?encoder.encode(s):s;chunks.push(d);pos+=d.size===undefined?d.length:d.size;}
+    function obj(n,s){offsets[n]=pos;add(n+' 0 obj\n'+s);}
+    add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>\nendobj\n');
+    pages.forEach((p,i)=>{
+      const id=3+i*3,factor=842/Math.max(p.w,p.h),w=Math.round(p.w*factor),h=Math.round(p.h*factor);
+      obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>\nendobj\n');
+      obj(id+1,'<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.blob.size+' >>\nstream\n');
+      add(p.blob);add('\nendstream\nendobj\n');
+      const draw='q '+w+' 0 0 '+h+' 0 0 cm /Im Do Q\n';
+      obj(id+2,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream\nendobj\n');
+    });
+    const xr=pos;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+    for(let i=1;i<offsets.length;i++)add(('0000000000'+offsets[i]).slice(-10)+' 00000 n \n');
+    add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+    return new Blob(chunks,{type:'application/pdf'});
+  }
+  return {detect,rect,area,cross,warp,pdf};
+})();
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const video=document.querySelector('video'), small=document.createElement('canvas');
+let screen='home',stream=null,timer=0,camToken=0,starting=false,stable=null,since=0,quad=null,source=null,editQuad=null,drag=-1;
+let pages=[],db=null,busy=false,auto=true,pending=false,ready=false,dbAvailable=false,objectUrls=[];
+const settings=window.Native?JSON.parse(Native.settings()):{revision:1,autoCapture:true,holdMillis:1100,jpegQuality:88,maxImageEdge:2400,filePrefix:'Скан'};
+auto=settings.autoCapture;
+function say(s){$('message').textContent=s;}
+function view(s){screen=s;for(const id of ['home','capture','edit','workshop','history','scan'])$(id).hidden=id!==s;$('versions').hidden=s!=='home';say('');window.scrollTo(0,0);}
+function canApply(){return ready&&!busy&&!source&&!starting&&(dbAvailable||pages.length===0)&&(screen==='home'||screen==='workshop');}
+window.workshopStatus=function(s,available){$('version').textContent=s;if(available)pending=true;if(pending && canApply() && window.Native){pending=false;Native.applyUpdate();}};
+function checkPending(){if(pending && canApply() && window.Native){pending=false;Native.applyUpdate();}}
+function home(){stopCamera();source=null;view('home');render();checkPending();}
+$('versions').onclick=()=>{view('workshop');$('version').textContent=window.Native?Native.versionInfo():'Редакция '+settings.revision;};
+$('backHome').onclick=home;
+$('check').onclick=()=>{if(window.Native){$('version').textContent='Проверяем обновления…';Native.checkUpdate();}};
+function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('document-scanner',1);r.onupgradeneeded=()=>r.result.createObjectStore('pages',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});}
+function tx(mode,act){return new Promise((ok,no)=>{const t=db.transaction('pages',mode),r=act(t.objectStore('pages'));t.oncomplete=()=>ok(r && r.result);t.onerror=t.onabort=()=>no(t.error||Error());});}
+async function initialize(){
+  try{db=await openDB();pages=(await tx('readonly',s=>s.getAll())).sort((a,b)=>a.order-b.order);dbAvailable=true;}
+  catch(e){say('Черновик недоступен. До сохранения PDF держите приложение открытым.');}
+  try{$('name').value=localStorage.getItem('pdfName')||'';}catch(e){}
+  if(!$('name').value)$('name').value=defaultName();
+  ready=true;render();checkPending();
+}
+function defaultName(){const d=new Date(),z=x=>('0'+x).slice(-2);return settings.filePrefix+' '+z(d.getDate())+'-'+z(d.getMonth()+1)+'-'+d.getFullYear()+' '+z(d.getHours())+'-'+z(d.getMinutes());}
+$('name').oninput=()=>{try{localStorage.setItem('pdfName',$('name').value);}catch(e){}};
+function render(){
+  objectUrls.forEach(v=>URL.revokeObjectURL(v));objectUrls=[];
+  $('empty').hidden=pages.length>0;$('exports').hidden=pages.length===0;$('count').textContent=pages.length?pages.length+' стр.':'';
+  const list=$('pages');list.textContent='';
+  pages.forEach((p,i)=>{
+    const li=document.createElement('li'),img=new Image(),label=document.createElement('span');
+    const url=URL.createObjectURL(p.blob);objectUrls.push(url);img.src=url;img.alt='';label.textContent='Страница '+(i+1);
+    li.appendChild(img);li.appendChild(label);
+    if(i>0){const up=document.createElement('button');up.textContent='↑';up.setAttribute('aria-label','Переместить страницу '+(i+1)+' выше');up.onclick=()=>modify(async()=>{
+      const a=Object.assign({},p,{order:pages[i-1].order}),b=Object.assign({},pages[i-1],{order:p.order});
+      if(dbAvailable)await tx('readwrite',s=>{s.put(a);s.put(b);});pages.splice(i-1,2,a,b);
+    });li.appendChild(up);}
+    const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Удалить страницу '+(i+1));del.onclick=()=>{if(confirm('Удалить страницу '+(i+1)+' из документа?'))modify(async()=>{if(dbAvailable)await tx('readwrite',s=>s.delete(p.id));pages.splice(i,1);});};li.appendChild(del);list.appendChild(li);
+  });
+}
+async function modify(action){if(busy)return;busy=true;try{await action();render();}catch(e){say('Не удалось изменить черновик.');}finally{busy=false;checkPending();}}
+$('new').onclick = async () => {
+  if (busy || !pages.length || !confirm('Перенести текущий документ в историю и начать новый?')) return;
+  busy = true;
+  try {
+    await rememberScan(pdfName());
+    if (dbAvailable) await tx('readwrite', store => store.clear());
+    pages = [];
+    $('name').value = defaultName();
+    $('name').oninput();
+    render();
+  } catch (error) {
+    say('Не удалось перенести документ в историю. Черновик сохранён на экране.');
+  } finally { busy = false; checkPending(); }
+};
+function fitted(w,h,W,H){const scale=Math.min(W/w,H/h);return {x:(W-w*scale)/2,y:(H-h*scale)/2,w:w*scale,h:h*scale};}
+function detect(image,w,h){
+  const k=Math.min(1,180/Math.max(w,h));small.width=Math.max(2,Math.round(w*k));small.height=Math.max(2,Math.round(h*k));
+  const ctx=small.getContext('2d');ctx.drawImage(image,0,0,small.width,small.height);
+  return Engine.detect(ctx.getImageData(0,0,small.width,small.height).data,small.width,small.height);
+}
+function surface(canvas){const w=canvas.clientWidth,h=canvas.clientHeight,dp=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dp)||canvas.height!==Math.round(h*dp)){canvas.width=Math.round(w*dp);canvas.height=Math.round(h*dp);}const ctx=canvas.getContext('2d');ctx.setTransform(dp,0,0,dp,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h};}
+function outline(ctx,r,q,handles){
+  const pts=q.map(p=>({x:r.x+p.x*r.w,y:r.y+p.y*r.h}));
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+  ctx.fillStyle='rgba(156,235,122,.13)';ctx.fill();ctx.strokeStyle='#baf784';ctx.lineWidth=3;ctx.stroke();
+  if(handles)for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#185447';ctx.stroke();}
+}
+function stopCamera(){camToken++;starting=false;clearTimeout(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stable=quad=null;since=0;}
+function tick(token){
+  if(token!==camToken || screen!=='capture')return;
+  if(video.videoWidth&&video.readyState>=2){
+    try{
+      quad=detect(video,video.videoWidth,video.videoHeight);const {ctx,w,h}=surface($('outline'));
+      if(quad){
+        outline(ctx,fitted(video.videoWidth,video.videoHeight,w,h),quad,false);
+        const t=performance.now();if(!stable || quad.some((p,i)=>Math.hypot(p.x-stable[i].x,p.y-stable[i].y)>.022)){stable=quad;since=t;}
+        $('cameraHint').textContent=auto?'Лист найден. Держите телефон ровно…':'Лист найден. Можно снимать.';
+        if(auto && t-since>=settings.holdMillis){snap();return;}
+      }else{stable=null;$('cameraHint').textContent='Поместите весь лист в кадр.';}
+    }catch(e){stable=quad=null;$('cameraHint').textContent='Можно сделать снимок вручную.';}
+  }
+  timer=setTimeout(()=>tick(token),155);
+}
+async function startCamera(){
+  if(!ready||busy)return;stopCamera();const token=camToken;starting=true;view('capture');$('cameraHint').textContent='Открываем камеру…';$('shutter').disabled=true;autoButton();
+  try{
+    if(!navigator.mediaDevices)throw Error('camera');
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false});
+    if(token!==camToken){s.getTracks().forEach(t=>t.stop());return;}
+    stream=s;video.srcObject=s;await video.play();if(token!==camToken)return;
+    $('shutter').disabled=false;starting=false;tick(token);
+  }catch(e){if(token!==camToken)return;home();say(e.name==='NotAllowedError'?'Дайте «Сканеру» доступ к камере в настройках телефона или выберите фото.':'Камера недоступна. Закройте другие приложения камеры или выберите фото.');}
+}
+function autoButton(){$('auto').textContent=auto?'Автосъёмка · вкл':'Автосъёмка · выкл';$('auto').setAttribute('aria-pressed',String(auto));}
+$('auto').onclick=()=>{auto=!auto;stable=null;autoButton();};
+$('start').onclick=startCamera;$('closeCam').onclick=home;
+function sized(image,w,h){const k=Math.min(1,settings.maxImageEdge/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(2,Math.round(w*k));c.height=Math.max(2,Math.round(h*k));c.getContext('2d').drawImage(image,0,0,c.width,c.height);return c;}
+function snap(){if(!stream || !video.videoWidth)return;const q=quad,frame=sized(video,video.videoWidth,video.videoHeight);stopCamera();edit(frame,q);}
+$('shutter').onclick=snap;
+$('import').onclick=()=>{if(ready&&!busy)$('file').click();};
+$('file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;busy=true;const u=URL.createObjectURL(file);
+  try{const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u;});const c=sized(img,img.naturalWidth,img.naturalHeight);edit(c,detect(c,c.width,c.height));}
+  catch(e){say('Не удалось открыть изображение. Попробуйте JPEG или PNG.');}finally{URL.revokeObjectURL(u);busy=false;checkPending();}
+};
+function edit(c,q){source=c;editQuad=q||Engine.rect();view('edit');drawEdit();}
+function cropBox(w,h){const r=fitted(source.width,source.height,Math.max(1,w-24),Math.max(1,h-24));r.x+=12;r.y+=12;return r;}
+function drawEdit(){if(screen!=='edit'||!source)return;const {ctx,w,h}=surface($('crop')),r=cropBox(w,h);ctx.drawImage(source,r.x,r.y,r.w,r.h);outline(ctx,r,editQuad,true);}
+window.addEventListener('resize',drawEdit);
+function point(e){const c=$('crop'),b=c.getBoundingClientRect(),r=cropBox(b.width,b.height);return {x:Math.min(1,Math.max(0,(e.clientX-b.left-r.x)/r.w)),y:Math.min(1,Math.max(0,(e.clientY-b.top-r.y)/r.h)),r};}
+$('crop').onpointerdown=e=>{if(busy)return;const p=point(e);let least=48;drag=-1;editQuad.forEach((q,i)=>{const d=Math.hypot((q.x-p.x)*p.r.w,(q.y-p.y)*p.r.h);if(d<least){least=d;drag=i;}});if(drag>=0)$('crop').setPointerCapture(e.pointerId);};
+$('crop').onpointermove=e=>{if(drag<0)return;const p=point(e),q=editQuad.slice();q[drag]={x:p.x,y:p.y};if(Engine.area(q)>.025 && q.every((a,i)=>Engine.cross(a,q[(i+1)%4],q[(i+2)%4])>.006)){editQuad=q;drawEdit();}};
+$('crop').onpointerup=$('crop').onpointercancel=()=>{drag=-1;};
+$('whole').onclick=()=>{if(!busy){editQuad=Engine.rect();drawEdit();}};
+$('rotate').onclick=()=>{
+  if(!source||busy)return;
+  const c=document.createElement('canvas');c.width=source.height;c.height=source.width;
+  const ctx=c.getContext('2d');ctx.translate(c.width,0);ctx.rotate(Math.PI/2);ctx.drawImage(source,0,0);
+  const pts=editQuad.map(p=>({x:1-p.y,y:p.x}));editQuad=[pts[3],pts[0],pts[1],pts[2]];source=c;drawEdit();
+};
+
+$('cancelEdit').onclick=()=>{if(!busy)home();};
+$('accept').onclick=async()=>{
+  if(!source || busy)return;busy=true;$('accept').disabled=true;say('Готовим страницу…');await new Promise(r=>setTimeout(r,30));
+  try{
+    const c=Engine.warp(source,editQuad,settings.maxImageEdge),blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',settings.jpegQuality/100));if(!blob)throw Error();
+    const order=pages.length?pages[pages.length-1].order+1:1;
+    const p={id:Date.now()+'-'+Math.random().toString(36).slice(2),order,w:c.width,h:c.height,blob};
+    if(dbAvailable)await tx('readwrite',s=>s.put(p));pages.push(p);home();say('Страница добавлена.');
+  }catch(e){say('Не удалось сохранить страницу. Проверьте свободную память.');}finally{busy=false;$('accept').disabled=false;checkPending();}
+};
+function asBase64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});}
+function pdfName() {
+  return ($('name').value.trim()||defaultName()).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/\.pdf$/i,'')+'.pdf';
+}
+async function output(mode, savedScan) {
+  const exportPages = savedScan ? savedScan.pages : pages;
+  if (busy || !exportPages.length) return;
+  busy = true;
+  const buttons = savedScan ? [$('scanSave'), $('scanShare')] : [$('save'), $('share')];
+  buttons.forEach(button => button.disabled = true);
+  const name = savedScan ? savedScan.record.name : pdfName();
+  try {
+    const blob = Engine.pdf(exportPages);
+    if(window.Native){
+      say('Готовим PDF…');
+      if(!Native.beginPdf(name,mode,blob.size))throw Error();
+      const chunk=192*1024;
+      for(let i=0;i<blob.size;i+=chunk){if(!Native.pdfChunk(await asBase64(blob.slice(i,i+chunk))))throw Error();}
+      if(!Native.finishPdf())throw Error();
+    }else{
+      const file=new File([blob],name,{type:'application/pdf'});
+      if(mode==='share'&&navigator.canShare && navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+      else {const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);say(mode==='share'?'Передайте скачанный PDF как документ.':'PDF отправлен в загрузки.');}
+    }
+    if (!savedScan) {
+      try { await rememberScan(name); }
+      catch (error) { say('PDF подготовлен, но сохранить копию в истории не удалось.'); }
+    }
+  }catch(e){if(window.Native)Native.abortPdf();if(e.name!=='AbortError')say('Не удалось подготовить PDF. Попробуйте ещё раз.');}finally{busy=false;buttons.forEach(button => button.disabled = false);checkPending();}
+}
+$('save').onclick=()=>output('save');$('share').onclick=()=>output('share');
+window.scannerNotice=say;
+window.scannerBack=function(){if(busy)return true;if(screen==='home')return false;if(screen==='scan'){showHistory();return true;}if(screen==='edit'&&!confirm('Закрыть несохранённую страницу?'))return true;home();return true;};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='capture'&&!starting&&stream)home();});
+let archive = null;
+let openedScan = null;
+let historyUrls = [];
+
+function openArchive() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('document-scanner-history', 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore('documents', {keyPath: 'id'});
+      request.result.createObjectStore('images');
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function archiveTransaction(stores, mode, action) {
+  if (!archive) archive = await openArchive();
+  return new Promise((resolve, reject) => {
+    const transaction = archive.transaction(stores, mode);
+    const request = action(transaction);
+    transaction.oncomplete = () => resolve(request && request.result);
+    transaction.onabort = transaction.onerror = () => reject(transaction.error || Error());
+  });
+}
+
+function rememberScan(name) {
+  // A repeated export of the same ordered pages updates its single history entry.
+  const id = JSON.stringify(pages.map(page => page.id));
+  const document = {id, name, count: pages.length, date: Date.now()};
+  return archiveTransaction(['documents', 'images'], 'readwrite', transaction => {
+    transaction.objectStore('documents').put(document);
+    transaction.objectStore('images').put(pages, id);
+  });
+}
+
+function clearOpenedScan() {
+  $('scanImages').textContent = '';
+  historyUrls.forEach(url => URL.revokeObjectURL(url));
+  historyUrls = [];
+  openedScan = null;
+}
+
+function scanDate(time) {
+  return new Date(time).toLocaleString('ru-RU', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+}
+
+async function showHistory() {
+  if (busy) return;
+  clearOpenedScan();
+  view('history');
+  const list = $('historyList');
+  list.textContent = '';
+  $('historyStatus').textContent = 'Загружаем историю…';
+  try {
+    const records = await archiveTransaction(['documents'], 'readonly',
+      transaction => transaction.objectStore('documents').getAll());
+    if (screen !== 'history') return;
+    list.textContent = '';
+    $('historyStatus').textContent = records.length ? '' :
+      'Здесь появятся документы, когда вы сохраните PDF, поделитесь им или начнёте новый документ.';
+    for (const record of records.sort((a, b) => b.date - a.date)) {
+      const row = document.createElement('li');
+      const button = document.createElement('button');
+      const title = document.createElement('strong');
+      const detail = document.createElement('small');
+      title.textContent = record.name;
+      detail.textContent = scanDate(record.date) + ' · ' + record.count + ' стр.';
+      button.appendChild(title);
+      button.appendChild(detail);
+      button.onclick = () => showScan(record);
+      row.appendChild(button);
+      list.appendChild(row);
+    }
+  } catch (error) {
+    $('historyStatus').textContent = 'Не удалось прочитать историю с телефона.';
+  }
+}
+
+async function showScan(record) {
+  if (busy) return;
+  busy = true;
+  try {
+    const images = await archiveTransaction(['images'], 'readonly',
+      transaction => transaction.objectStore('images').get(record.id));
+    if (!images || !images.length) throw Error();
+    clearOpenedScan();
+    openedScan = {record, pages: images};
+    view('scan');
+    $('scanTitle').textContent = record.name;
+    $('scanDate').textContent = scanDate(record.date) + ' · ' + record.count + ' стр.';
+    for (const [index, page] of images.entries()) {
+      const image = new Image();
+      const url = URL.createObjectURL(page.blob);
+      historyUrls.push(url);
+      image.src = url;
+      image.alt = 'Страница ' + (index + 1);
+      $('scanImages').appendChild(image);
+    }
+  } catch (error) {
+    say('Не удалось открыть этот скан.');
+  } finally { busy = false; }
+}
+
+$('historyButton').onclick = showHistory;
+$('historyClose').onclick = () => { if (!busy) home(); };
+$('scanBack').onclick = showHistory;
+$('scanSave').onclick = () => output('save', openedScan);
+$('scanShare').onclick = () => output('share', openedScan);
+$('scanDelete').onclick = async () => {
+  if (busy || !openedScan || !confirm('Удалить этот документ из истории сканов?')) return;
+  busy = true;
+  const id = openedScan.record.id;
+  try {
+    await archiveTransaction(['documents', 'images'], 'readwrite', transaction => {
+      transaction.objectStore('documents').delete(id);
+      transaction.objectStore('images').delete(id);
+    });
+  } catch (error) {
+    say('Не удалось удалить документ.');
+    return;
+  } finally { busy = false; }
+  showHistory();
+};
+
+initialize();
+</script></body></html>
