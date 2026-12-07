@@ -1,0 +1,13 @@
+{
+  "appId": "usd-rub",
+  "schemaVersion": 1,
+  "revision": 1,
+  "showArrow": true,
+  "showPercent": true,
+  "showRubles": true,
+  "dateFormat": "dd.MM.yyyy",
+  "priceSize": "normal",
+  "priceColor": "#FFFFFF",
+  "upColor": "#76E5A3",
+  "downColor": "#FF827E"
+}
