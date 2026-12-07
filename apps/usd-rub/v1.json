@@ -1,9 +1,9 @@
 {
   "appId": "usd-rub",
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "showArrow": true,
-  "showPercent": true,
+  "showPercent": false,
   "showRubles": true,
   "dateFormat": "dd.MM.yyyy",
   "priceSize": "normal",
