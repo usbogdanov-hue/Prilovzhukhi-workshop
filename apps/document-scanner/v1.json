@@ -1,11 +1,11 @@
 {
   "appId": "document-scanner",
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "autoCapture": true,
   "holdMillis": 1100,
   "jpegQuality": 88,
   "maxImageEdge": 2400,
   "filePrefix": "Скан",
-  "sha256": "f168e8b494fc71da8fd5ac835a533408dd5593d6ea1b7047d3da9ea7eb57cb78"
+  "sha256": "edfd2ee2af57945b6e58147fab9e3bb235c824886a0ee27bde59e812a77bb1e9"
 }
