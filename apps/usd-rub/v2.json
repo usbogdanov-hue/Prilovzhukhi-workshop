@@ -1,0 +1,21 @@
+{
+  "appId": "usd-rub",
+  "schemaVersion": 2,
+  "url": "https://api.alor.ru/md/v2/Securities/MOEX:USD000UTSTOM/quotes",
+  "source": "USDRUB_TOM · данные АЛОР с задержкой около 15 минут",
+  "options": {
+    "showDate": false
+  },
+  "sample": [
+    {
+      "symbol": "USD000UTSTOM",
+      "exchange": "MOEX",
+      "last_price": 80,
+      "last_price_timestamp": 1600000000,
+      "prev_close_price": 79.5
+    }
+  ],
+  "revision": 2,
+  "script": "// Functions receive plain JSON and return plain JSON. Coordinates use a 100 × 100 tile.\nfunction parseQuote(rows) {\n    for (var i = 0; i < rows.length; i++) {\n        var row = rows[i];\n        if (row.symbol === 'USD000UTSTOM' && row.exchange === 'MOEX' && row.last_price > 0) {\n            return {price: String(row.last_price), epoch: row.last_price_timestamp,\n                    previous: row.prev_close_price > 0 ? String(row.prev_close_price) : null};\n        }\n    }\n    throw Error('Котировка USD/RUB отсутствует');\n}\n\nfunction widget(state, options) {\n    var marks = [{kind: 'rect', x: 0, y: 0, w: 100, h: 100, radius: 16, color: '#BF303236'}];\n    function text(value, y, size, color, bold) {\n        marks.push({kind:'text', text:value, x:50, y:y, size:size, color:color, bold:bold});\n    }\n    text('USD/RUB' + (state.refreshing ? ' …' : state.failed ? ' •' : ''), 23, 14, '#E0E2E5', false);\n    text(state.displayPrice, 56, 30, '#FFFFFF', true);\n    var color = state.direction > 0 ? '#76E5A3' : state.direction < 0 ? '#FF827E' : '#E0E2E5';\n    if (state.hasQuote) {\n        text(state.rubles, options.showDate ? 76 : 84, 18, color, false);\n        if (options.showDate) text(state.displayDate, 94, 12, '#D0D3D7', false);\n    } else {\n        text(state.failed ? 'Нет данных' : 'Загрузка', 84, 15, '#E0E2E5', false);\n    }\n    return {marks:marks, description: state.hasQuote ?\n        'Доллар ' + state.displayPrice + ' ₽. Изменение за торговый день ' + state.rubles : 'Курс пока недоступен'};\n}\n",
+  "screen": "<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Доллар к рублю</title><style>\n*{box-sizing:border-box}body{margin:0;background:#1c1d20;color:#fff;font:16px/1.45 Roboto,sans-serif}\nmain{max-width:470px;margin:auto;padding:12vh 24px 24px}h1{font-size:20px;margin:0;color:#ced1d5}\n#price{font-size:52px;font-weight:650;line-height:1.2;margin:.2em 0}#detail{white-space:pre-line}\nsmall{display:block;color:#b8bdc3;margin:16px 0}button{width:100%;margin:5px 0;border:0;border-radius:12px;padding:14px;background:#dce1e6;color:#242629;font:inherit;font-weight:600}button+button{background:#36393d;color:#fff}\n</style></head><body><main><h1>USD / RUB</h1><p id=\"price\">—</p><p id=\"detail\"></p>\n<small id=\"source\"></small><small id=\"version\" role=\"status\"></small>\n<button onclick=\"document.getElementById('detail').textContent='Запрашиваем курс…'; App.refresh()\">Обновить курс</button>\n<button onclick=\"App.pin()\">Добавить виджет 1×1</button><small id=\"hint\"></small>\n</main><script>\nfunction update(raw){\n    var s=JSON.parse(raw);\n    document.getElementById('price').textContent=s.displayPrice+(s.hasQuote?' ₽':'');\n    var lines=[];\n    if(s.hasQuote){\n        lines.push((s.closing?'Предыдущее закрытие · ':'Котировка · ')+s.stamp.replace('T',' ')+(s.closing?'':' МСК'));\n        if(s.direction!==null)lines.push('За день '+s.rubles+' ('+s.percent+')');\n        if(s.week)lines.push(s.week);\n    } else if(!s.failed) lines.push('Запрашиваем курс…');\n    if(s.failed)lines.push((s.hasQuote?'Сохранённый курс. ':'')+s.error);\n    document.getElementById('detail').textContent=lines.join('\\n');\n    document.getElementById('source').textContent=s.source;\n    document.getElementById('version').textContent='Обновления · редакция '+s.revision+(s.updateError?' · проверка недоступна':'');\n}\nfunction pinHelp(){document.getElementById('hint').textContent='Откройте «Виджеты» на главном экране и выберите «Доллар к рублю · 1.5».'}\n</script></body></html>\n"
+}
