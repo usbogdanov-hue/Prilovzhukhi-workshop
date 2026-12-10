@@ -1,13 +1,18 @@
 {
   "appId": "fresh-press",
   "schemaVersion": 1,
-  "revision": 3,
-  "sha256": "c3333bdd75060415de764544363fc4004d9560e3dc8056b839a6fd86abdb99cf",
+  "revision": 4,
+  "sha256": "14b7a0a3a3cc554796d0d59f42d50550d5ef67f09c71af664922a32042a1bd10",
   "feeds": {
     "three": "https://3dnews.ru/news/rss/",
     "nplus": "https://nplus1.ru/rss",
     "interfax": "https://www.interfax.ru/rss.asp",
     "bbc": "https://feeds.bbci.co.uk/russian/rss.xml",
-    "kommersant": "https://www.kommersant.ru/rss/news.xml"
+    "kommersant": "https://www.kommersant.ru/rss/news.xml",
+    "stopgame": "https://rss.stopgame.ru/rss_news.xml",
+    "rpgnuke": "https://www.rpgnuke.ru/feed",
+    "goha": "https://www.goha.ru/rss/news",
+    "riotpixels": "https://riotpixels.com/feed/",
+    "playground": "https://www.playground.ru/rss/news.xml"
   }
 }
