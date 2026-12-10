@@ -1,8 +1,8 @@
 {
   "appId": "fresh-press",
   "schemaVersion": 1,
-  "revision": 2,
-  "sha256": "113d832238d487ea9e156f2e4ab64e234a883c86e5c77958f3d89f34c0a0cd99",
+  "revision": 3,
+  "sha256": "c3333bdd75060415de764544363fc4004d9560e3dc8056b839a6fd86abdb99cf",
   "feeds": {
     "three": "https://3dnews.ru/news/rss/",
     "nplus": "https://nplus1.ru/rss",

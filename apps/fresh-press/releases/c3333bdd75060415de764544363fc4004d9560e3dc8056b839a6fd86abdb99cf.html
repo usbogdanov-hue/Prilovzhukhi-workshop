@@ -1,0 +1,364 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<title>Свежая Пресса</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#161817;font:16px Roboto,Arial,sans-serif;--teal:#005955}button,a{color:inherit}button{font:inherit;border:0;background:none;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #007b74;outline-offset:2px}main,header,.navinner{max-width:680px;margin:auto}header{background:white;position:sticky;top:0;z-index:2;padding:4px 14px 0}.mast,.categories,.byline,.navinner,.controls{display:flex;align-items:center}.mast{min-height:34px}.mast h1{font:bold 20px/1.05 Georgia,serif;font-size:clamp(18px,5vw,25px);margin:0;white-space:nowrap;letter-spacing:-.25px}.date{color:#555;margin-left:10px;font-size:12px}.iconbtn{display:grid;place-items:center;min-height:36px;min-width:36px;color:var(--teal);margin-left:auto}.categories{justify-content:space-between;border-bottom:1px solid #aeb8b7;padding:3px 0 6px}.categories button{padding:5px 15px;border-radius:20px;line-height:1.15}.categories [aria-pressed=true]{background:var(--teal);color:white}.feed{padding:0 15px 72px}article{padding:13px 0 5px;border-bottom:1px solid #d5dad9}.story{display:block;color:inherit;text-decoration:none;min-height:65px}.thumb{float:right;margin:0 0 6px 12px;width:26%;max-width:112px;aspect-ratio:1;border-radius:7px;overflow:hidden;background:#e8f1ef;color:#37625e;position:relative;text-align:center}.thumb:before{content:'';display:block;padding-top:100%}.thumb>span,.thumb>img{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;object-fit:cover}.thumb>span{font:bold 23px Georgia,serif}.headline{font:bold 15.4px/1.18 Georgia,'Times New Roman',serif;font-size:clamp(14.7px,3.675vw,18.9px);letter-spacing:-.15px;margin:0 0 5px}.summary{font-size:16px;font-size:clamp(15px,3.8vw,18px);line-height:1.3;margin:0}.byline{clear:both;min-height:35px;color:#646b6a;font-size:13px;line-height:1.4}.byline a{text-decoration:none}.mark{margin-left:auto;color:var(--teal);min-width:37px;min-height:36px}.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #c6cecb;z-index:2}.navinner button{flex:1;padding:7px 0 6px;color:#505a57;font-size:13px}.navinner svg{display:block;margin:0 auto 2px}.navinner [aria-pressed=true]{color:var(--teal);font-weight:bold}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.on svg{fill:currentColor}.msg{padding:22px 0;line-height:1.45;color:#52605c}.subtle{font:13px/1.45 Roboto,Arial,sans-serif;color:#66716f}.action{padding:9px 13px;border:1px solid #aec5c0;border-radius:8px;color:var(--teal)}.panel{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;background:#0005;z-index:5;display:flex;align-items:flex-end;justify-content:center}.sheet{background:white;border-radius:15px 15px 0 0;padding:16px 20px 24px;width:100%;max-width:620px;max-height:85vh;overflow:auto}.sheet h2{font:bold 23px Georgia;margin:0}.sheet p{margin:9px 0}.sheet .controls{justify-content:space-between}.source{border-bottom:1px solid #e3e7e5;padding:6px 0;display:flex;align-items:center;justify-content:space-between}.source small{color:#59645e}.sheet .action{margin:7px 0}.more{display:block;margin:12px auto}.panel[hidden],[hidden]{display:none!important}.issue{font-size:12px;color:#676151;line-height:1.4;margin:8px 0}#list{overflow-anchor:auto}@media(max-width:345px){.date{font-size:10px}.categories button{padding:4px 11px}.mast h1{font-size:18px}}
+
+.byline .mark{margin-left:0;flex-shrink:0}.byline .read{margin-left:auto;color:var(--teal);min-height:44px;padding:0 10px;font-weight:bold}.byline .mark{min-height:44px;min-width:44px}.byline>span{min-width:0;overflow-wrap:break-word}
+.source>div{min-width:0}.source small{display:block}.source button{flex-shrink:0}.sourceForm{border:1px solid #d5dad9;border-radius:8px;padding:12px;margin:6px 0}.sourceForm label:not(.choice){display:block;font-size:14px;margin-bottom:9px}.sourceForm input[type=url],.sourceForm input[type=text],.sourceForm select{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #aeb8b7;border-radius:5px;font:inherit;background:white;color:inherit}.choice{display:block;font-size:13px;line-height:1.45}.sheet h3{margin:14px 0 3px;font-size:16px}.sheet:focus{outline:none}.reader{max-height:92vh}.reader h2{line-height:1.22}.reader .controls{justify-content:flex-end}.reader-text{line-height:1.52;overflow-wrap:break-word}.reader-text p{margin:12px 0}.reader a{display:inline-block;color:var(--teal);margin:8px 0}.sourceForm .issue{color:#8e291b}.story{cursor:pointer}.sourceForm button{margin-right:8px!important}
+</style></head>
+<body><header><div class="mast"><h1>Свежая Пресса</h1><span class="date" id="today"></span><button class="iconbtn" id="settings" aria-label="Источники и обновления"></button></div><div class="categories" id="tabs"></div></header>
+<main class="feed"><p class="issue" id="notice" hidden></p><div id="list"></div></main>
+<nav class="nav"><div class="navinner"><button id="live"></button><button id="saved"></button></div></nav>
+<section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div class="sheet"><div class="controls"><h2 id="dialogTitle">Источники</h2><button class="action" id="close">Закрыть</button></div><div id="sources"></div>
+<button class="action" id="startAdd">Добавить источник</button>
+<form class="sourceForm" id="sourceForm" hidden>
+<label>Адрес ленты RSS или Atom<input id="feedUrl" type="url" required placeholder="https://…" maxlength="2048"></label>
+<label>Название (по желанию)<input id="feedName" type="text" maxlength="60"></label>
+<label>Раздел<select id="feedSection"><option>хайтек</option><option>Политика · Россия</option><option>Политика · Мир</option><option>Игры</option></select></label>
+<label class="choice"><input id="allowRelay" type="checkbox"> Если прямое чтение недоступно, разрешаю передать адрес публичной ленты сервису RSS2JSON.</label>
+<p id="sourceMessage" class="issue" role="status"></p><button class="action" id="submitSource" type="submit">Добавить</button><button type="button" class="action" id="cancelAdd">Отмена</button>
+</form><button class="action" id="reload">Обновить ленту</button><h2>Обновления</h2><p class="subtle" id="revision"></p><button class="action" id="check">Проверить обновления</button></div></section>
+<section class="panel" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden><div class="sheet reader" id="readerSheet" tabindex="-1"><div class="controls"><button class="action" id="closeReader">К ленте</button></div><h2 id="readerTitle"></h2><p class="subtle" id="readerMeta"></p><div class="reader-text" id="readerBody"></div><p class="subtle" id="readerNote" role="status"></p><a id="openOriginal" rel="noreferrer">Оригинал на сайте издания ↗</a></div></section>
+<script>
+'use strict';
+const defaults = {"three": "https://3dnews.ru/news/rss/", "nplus": "https://nplus1.ru/rss", "interfax": "https://www.interfax.ru/rss.asp", "bbc": "https://feeds.bbci.co.uk/russian/rss.xml", "kommersant": "https://www.kommersant.ru/rss/news.xml"};
+const names={three:'3DNews',nplus:'N + 1',interfax:'Интерфакс',bbc:'Би-би-си',kommersant:'Коммерсантъ'};
+const initials={three:'3D',nplus:'N + 1',interfax:'ИФ',bbc:'BBC',kommersant:'Ъ'};
+const sections=['хайтек','Политика','Игры'];
+const $=id=>document.getElementById(id);
+function stored(key,fallback){try{return JSON.parse(localStorage.getItem('press.'+key))||fallback;}catch(e){return fallback;}}
+function put(key,value){try{localStorage.setItem('press.'+key,JSON.stringify(value));return true;}catch(e){return false;}}
+function safeUrl(s){try{let u=new URL(s);return u.protocol==='https:' && !u.username && !u.password ? u.href : '';}catch(e){return '';}}
+function plain(s){return new DOMParser().parseFromString((s||'').replace(/<[^>]+>/g,' '),'text/html').body.textContent.replace(/\s+/g,' ').trim();}
+const gaming=/игр[аыоуе]|игров|видеоигр|геймер|геймпл|nintendo|xbox|playstation|steam|ролев|шутер/i;
+const excludeGenre=/стратеги[яиюей]+\s+(компани|развити|продаж|маркетинг|финанс|роста)|стратегическ[а-я]+\s+(партн|сотруднич)/i;
+const genres=/\b(?:[actj]?rpg|srpg|mmorpg|rts|4x|turn-based strategy|grand strategy)\b|(?:^|[^а-я])рпг(?:[^а-я]|$)|ролев[а-я]+\s+(?:экшен|игр|боевик)|пошагов[а-я]+\s+(?:стратег|тактик)|стратеги(?:я|ю|ей|и|ях|ям)|стратегическ[а-я]+\s+игр/i;
+const series=/(?:civilization|цивилизаци[яию]\s+(?:vi|vii|[4567])|total war|crusader kings|europa universalis|hearts of iron|age of empires|age of wonders|stellaris|starcraft|warcraft\s+(?:iii|ii|3|2)|baldur.s gate|pathfinder:\s*(?:kingmaker|wrath)|divinity:\s*original sin|the witcher|ведьмак|elden ring|kingdom come:\s*deliverance|diablo|path of exile|final fantasy|dragon age|mass effect|cyberpunk 2077|disco elysium|tactics ogre|xcom|heroes of might and magic|persona\s+[345]|the elder scrolls)/i;
+const politics=/политик|правительств|министерств|госдум|совет[а-я]* федерации|депутат|законопроект|парламент|президент|губернатор|санкци|переговор|дипломат|военн|армии|войн|конфликт|соглашени|министр|кремл|выбор[а-я]*|референдум|нато|совбез|госдеп|международн|посол|перемири|границ|союзник|коалици|мид\b|(?:^|\s)мид(?:\s|$)|ракет|обстрел|беспилотник|вооруж[её]н/i;
+function classify(id,title,description,category,url){
+ const text=title+' '+description, tech=id==='three'||id==='nplus';
+ if(tech){
+   const gameContext=gaming.test(category)||gaming.test(title)||series.test(title)||/\b(?:rpg|rts)\b|(?:РПГ|ролевая игра)/i.test(title);
+   if(gameContext){
+     if(/сериал|экранизац|настольн[а-я]+ игр|киноадаптац/i.test(title)&&!/патч|геймпле|обновлени/i.test(title))return null;
+     if(!excludeGenre.test(text)&&(genres.test(title)||series.test(title)))return ['Игры',''];
+     if(id==='three'&&(/игры|nintendo|playstation|xbox/i.test(category)||gaming.test(title)))return null;
+   }
+   if(id==='nplus'&&!/робот|космо|орбит|зонд|NASA|телескоп|планет|спутник|инженер|алгоритм|нейро|аппарат|процессор|вычисл|квант|ракет|электрон|сенсор|лазер|технолог|прототип|машинн|разработ|материал|механизм/i.test(text))return null;
+   return ['хайтек',''];
+ }
+ if(!politics.test(text)&&!/Власть|Политика/i.test(category))return null;
+ if(id==='interfax'){
+   if(/\/world\/|\/russia\//.test(url))return ['Политика',url.includes('/russia/')?'Россия':'Мир'];
+   return null;
+ }
+ if(id==='kommersant'){
+   const domestic=/росси|москв|кремл|путин|мишустин|госдум|совфед|рубл|губернатор|в рф|власти рф|роскомнадзор|минцифры|петербург/i.test(text);
+   return !domestic||/Мир|Спорт|Культура/i.test(category)?null:['Политика','Россия'];
+ }
+ return ['Политика','Мир'];
+}
+function normalize(s){return s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();}
+function tokens(t){return new Set(normalize(t).split(' ').filter(x=>x.length>3||/^\d+$/.test(x)));}
+function sameStory(a,b){
+ if(a.link===b.link||normalize(a.title)===normalize(b.title))return true;
+ if(a.tab!==b.tab||a.id===b.id||Math.abs(a.time-b.time)>24*3600000)return false;
+ const x=tokens(a.title),y=tokens(b.title);
+ if(Math.min(x.size,y.size)<5)return false;
+ const shared=Array.from(x).filter(t=>y.has(t)).length;
+ return shared/(x.size+y.size-shared)>=0.72;
+}
+function group(rows){
+ let out=[];rows.sort((a,b)=>b.time-a.time).forEach(x=>{let match=out.find(a=>sameStory(a,x));
+ if(!match){out.push(Object.assign({},x,{links:[{id:x.id,url:x.link,name:x.sourceName||sourceName(x.id)}]}));}
+ else if(!match.links.some(l=>l.id===x.id))match.links.push({id:x.id,url:x.link,name:x.sourceName||sourceName(x.id)});});return out;
+}
+const paths={settings:'<path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/>',live:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h4v4H7zM14 8h3m-3 4h3M7 16h10"/>',mark:'<path d="M6 3.5h12v17l-6-4-6 4z"/>'};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[k]+'</svg>';}
+function el(tag,cl,txt){let e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e;}
+let tab=stored('tab',sections[0]);if(!sections.includes(tab))tab=sections[0];
+let bookmarks=stored('bookmarks',[]),cache=stored('cache',{}),view='live',limit=24,feeds=defaults,busy=false,failed=[],lastInfo={},area=stored('area','Все');
+function timeLabel(t){if(!t)return '';let d=new Date(t);return (d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' · ')+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+function savedIndex(x){return bookmarks.findIndex(b=>b.link===x.link||sameStory(b,x)||b.links.some(s=>x.links.some(k=>k.url===s.url)));}
+function toggleBookmark(x){
+ let i=savedIndex(x), next=bookmarks.slice();if(i===-1)next.unshift(x);else next.splice(i,1);
+ if(put('bookmarks',next)){bookmarks=next;render();}else alert('Не удалось сохранить закладку в памяти телефона.');
+}
+function card(x){
+ const row=el('article'),story=el('div','story'),thumb=el('div','thumb'),label=el('span','',initials[x.id]||'СП');thumb.setAttribute('aria-hidden','true');thumb.appendChild(label);
+ if(x.image){const img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();img.src=x.image;thumb.appendChild(img);}
+ story.append(thumb,el('h2','headline',x.title));if(x.summary)story.appendChild(el('p','summary',x.summary));
+ const meta=el('div','byline'),sources=el('span');sources.appendChild(document.createTextNode([timeLabel(x.time),x.area].filter(Boolean).join(' · ')+' · '));
+ x.links.forEach((s,i)=>{if(i)sources.appendChild(document.createTextNode(' / '));sources.appendChild(document.createTextNode(s.name||(s.id===x.id&&x.sourceName)||sourceName(s.id)));});
+ const marked=savedIndex(x)!==-1,button=el('button','mark'+(marked?' on':''));button.innerHTML=icon('mark');button.setAttribute('aria-label',marked?'Удалить из сохранённого':'Сохранить новость');button.setAttribute('aria-pressed',String(marked));button.onclick=()=>toggleBookmark(x);
+ const read=el('button','read','Читать');read.dataset.link=x.link;read.setAttribute('aria-label','Читать: '+x.title);
+ read.onclick=()=>showReader(x,read);story.onclick=()=>showReader(x,read);
+ meta.append(sources,read,button);row.append(story,meta);return row;
+}
+function render(){
+ $('live').setAttribute('aria-pressed',view==='live');$('saved').setAttribute('aria-pressed',view==='saved');$('tabs').hidden=view==='saved';
+ Array.from($('tabs').children).forEach(b=>b.setAttribute('aria-pressed',b.textContent===tab));
+ const list=$('list');list.textContent='';
+ if(view==='live' && tab==='Политика' && typeof addAreaFilter==='function')addAreaFilter(list);
+ let rows=view==='saved'?bookmarks:group(Object.keys(feeds).reduce((arr,k)=>arr.concat((cache[k]||{}).rows||[]),[])).filter(x=>x.tab===tab&&(tab!=='Политика'||area==='Все'||x.area===area));
+ if(view==='saved')list.appendChild(el('h2','','Сохранённое'));
+ if(!rows.length){let message=view==='saved'?'Здесь появятся новости, которые ты сохранишь закладкой.':!Object.keys(feeds).length?'Добавьте источник в настройках, чтобы увидеть новости.':busy?'Загружаем новости…':failed.length?'Не удалось получить все ленты. Попробовать ещё раз?':tab==='Игры'?'В последних выпусках пока нет новостей про RPG и стратегии.':'В последних выпусках пока нет новостей этой рубрики.';list.appendChild(el('p','msg',message));
+ if(!busy&&view==='live'){let empty=!Object.keys(feeds).length;let b=el('button','action',empty?'Настроить источники':'Обновить ленту');b.onclick=empty?()=>$('settings').click():refresh;list.appendChild(b);}}
+ rows.slice(0,limit).forEach(x=>list.appendChild(card(x)));
+ if(rows.length>limit){let b=el('button','action more','Показать ещё');b.onclick=()=>{limit+=24;render();};list.appendChild(b);}
+ const notice=$('notice');notice.hidden=view==='saved'||!failed.length;notice.textContent=failed.length?'Не обновились: '+failed.map(sourceName).join(', ')+'. Доступны последние загруженные новости.':'';
+ showSources();
+}
+let refreshAgain=false;
+async function refresh(){
+ if(busy){refreshAgain=true;return;}busy=true;failed=[];render();
+ await Promise.all(Object.keys(feeds).map(async id=>{
+   const url=feeds[id],custom=prefs.custom.find(s=>s.id===id);
+   try{const result=await loadSource(id,url,custom);if(feeds[id]===url)cache[id]={at:Date.now(),rows:result.rows};}
+   catch(e){if(feeds[id]===url)failed.push(id);}
+ }));
+ const upgraded=bookmarks.map(x=>{
+   if(x.body)return x;
+   const fresh=cachedStory(x);return fresh===x?x:Object.assign({},x,{body:fresh.body,hasContent:fresh.hasContent});
+ });
+ if(upgraded.some((x,i)=>x!==bookmarks[i])&&put('bookmarks',upgraded))bookmarks=upgraded;
+ saveCache();busy=false;render();
+ if(refreshAgain){refreshAgain=false;refresh();}
+}
+async function updateStatus(){
+ try{let r=await fetch('/info',{cache:'no-store'});if(!r.ok)return;lastInfo=await r.json();catalog=lastInfo.feeds||defaults;rebuildFeeds();
+ $('revision').textContent='Редакция '+lastInfo.revision+' · '+(lastInfo.checking?'Идёт проверка':lastInfo.message||'Автоматически через Мастерскую');}
+ catch(e){$('revision').textContent='Сведения об обновлениях недоступны';}
+}
+function switchView(next){view=next;limit=24;render();window.scrollTo(0,0);}
+function closePanel(){formVisible(false);$('panel').hidden=true;document.body.style.overflow='';$('settings').focus();}
+window.pressBack=()=>{if(!$('reader').hidden){closeReader();return true;}if(!$('sourceForm').hidden){formVisible(false);$('startAdd').focus();return true;}if(!$('panel').hidden){closePanel();return true;}if(view==='saved'){switchView('live');return true;}return false;};
+// Publisher text is shown as plain paragraphs. Templates keep embedded resources inert.
+function paragraphText(html) {
+ const template=document.createElement('template');
+ template.innerHTML=String(html||'').slice(0,160000);
+ const root=template.content;
+ Array.from(root.querySelectorAll('script,style,iframe,noscript,svg,form,nav,footer,aside')).forEach(n=>n.remove());
+ Array.from(root.querySelectorAll('p,br,div,li,blockquote,h2,h3')).forEach(n=>n.appendChild(document.createTextNode('\n\n')));
+ return (root.textContent||'').split(/\n\s*\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n\n').slice(0,18000);
+}
+function makeRow(data, source) {
+ const title=plain(data.title),link=safeUrl(data.link);
+ if(!link||!title)return null;
+ const overview=paragraphText(data.description).replace(/\s*Источник изображени(?:й|я):[^\n]*$/i,'').trim();
+ const content=paragraphText(data.content),body=content.length>=overview.length?content:overview;
+ const summaryText=(overview||body).replace(/\s+/g,' ').trim();
+ let section;
+ if(!source)section=classify(data.id,title,summaryText,data.category||'',link);
+ else if(source.tab==='Игры'){
+   section=classify('three',title,summaryText,'Игры',link);
+   if(!section||section[0]!=='Игры')return null;
+ } else section=[source.tab,source.area];
+ if(!section)return null;
+ const sentences=summaryText.match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$)/g)||[summaryText];
+ const usable=sentences.map(x=>x.trim()).filter(x=>x&&normalize(x)!==normalize(title));
+ let summary=usable[0]||'';
+ if(summary.length<60&&usable[1]&&summary.length+usable[1].length<168)summary=summary.replace(/[.!?…]$/,'')+'. '+usable[1];
+ if(summary.length>205)summary=summary.slice(0,200).replace(/\s+\S*$/,'')+'…';
+ if(summary&&!/[.!?…»”"]$/.test(summary))summary+='.';
+ const url=new URL(link);url.searchParams.delete('at_medium');url.searchParams.delete('at_campaign');url.hash='';
+ return {title,summary,body,hasContent:!!content&&content.length>overview.length,id:data.id,sourceName:source?source.name:names[data.id],
+   link:url.href,time:Date.parse(data.date)||0,tab:section[0],area:section[1],image:safeUrl(data.image)};
+}
+function readFeed(xml,id,source) {
+ const doc=new DOMParser().parseFromString(xml,'application/xml');
+ const type=doc.documentElement.localName.toLowerCase(),atom=type==='feed';
+ if(doc.getElementsByTagName('parsererror').length||(!atom&&type!=='rss'&&type!=='rdf'))throw Error('format');
+ const entries=Array.from(doc.getElementsByTagNameNS('*',atom?'entry':'item')).slice(0,200);
+ const parent=atom?doc.documentElement:doc.getElementsByTagNameNS('*','channel')[0];
+ if(!parent)throw Error('format');
+ function children(node,name){return Array.from(node.children).filter(e=>e.localName===name);}
+ function field(node,name){const e=children(node,name)[0];return e?e.textContent.trim():'';}
+ function rich(node,name){const e=children(node,name)[0];return e?(e.children.length?e.innerHTML:e.textContent):'';}
+ const rows=entries.map(item=>{
+   const media=Array.from(item.getElementsByTagName('*')).find(e=>e.getAttribute('url')&&(/thumbnail/.test(e.localName)||/^image\//i.test(e.getAttribute('type')||'')||e.getAttribute('medium')==='image'));
+   const alternate=children(item,'link').find(e=>!e.getAttribute('rel')||e.getAttribute('rel')==='alternate');
+   let storyLink=atom?(alternate&&alternate.getAttribute('href')):field(item,'link');
+   try{if(storyLink)storyLink=new URL(storyLink,(source&&source.url)||defaults[id]).href;}catch(e){}
+   return makeRow({id,title:field(item,'title'),link:storyLink,date:field(item,'pubDate')||field(item,'published')||field(item,'updated')||field(item,'date'),
+     category:children(item,'category').map(e=>e.getAttribute('term')||e.textContent).join(' '),
+     description:rich(item,atom?'summary':'description'),content:rich(item,'encoded')||rich(item,atom?'content':'full-text')||rich(item,'fulltext'),
+     image:media&&media.getAttribute('url')},source);
+ }).filter(Boolean).sort((a,b)=>b.time-a.time).slice(0,90);
+ return {name:plain(field(parent,'title')),rows};
+}
+
+let readerLink='',readerTrigger=null,readerEpoch=0;
+function writeParagraphs(text){
+ const box=$('readerBody');box.textContent='';
+ text.split(/\n\s*\n/).filter(Boolean).forEach(p=>box.appendChild(el('p','',p)));
+}
+function cachedStory(x) {
+ const rows=(cache[x.id]||{}).rows||[];
+ return rows.find(row=>row.link===x.link&&row.body)||x;
+}
+function showReader(x,trigger) {
+ const latest=x.body?x:cachedStory(x),body=latest.body||x.summary||'';
+ const epoch=++readerEpoch;
+ readerLink=x.link;readerTrigger=trigger;
+ $('readerTitle').textContent=x.title;
+ $('readerMeta').textContent=[x.sourceName||sourceName(x.id),timeLabel(x.time)].filter(Boolean).join(' · ');
+ $('closeReader').textContent=view==='saved'?'К сохранённому':'К ленте';
+ $('openOriginal').href=safeUrl(x.link);
+ writeParagraphs(body);$('readerNote').textContent=latest.hasContent?'Текст из ленты издания.':body?'Текст, доступный в ленте издания.':'В ленте есть только заголовок.';
+ $('reader').hidden=false;document.body.style.overflow='hidden';$('readerSheet').scrollTop=0;$('closeReader').focus();
+ if(!latest.hasContent)loadArticle(x,body,epoch);
+}
+async function loadArticle(x,fallback,epoch) {
+ try{
+   const url=publicUrl(x.link);
+   if(!url)return;
+   const html=await remoteText(url,2000000),template=document.createElement('template');
+   template.innerHTML=html;
+   const page=template.content;
+   if(page.querySelector('[itemprop="isAccessibleForFree"][content="false"],[class*="paywall"],[id*="paywall"]'))return;
+   const article=page.querySelector('[itemprop="articleBody"],article');
+   if(!article)return;
+   Array.from(article.querySelectorAll('aside,nav,footer,figure,form,script,style,[hidden],article article')).forEach(n=>n.remove());
+   const paragraphs=Array.from(article.querySelectorAll('p')).map(n=>n.textContent.replace(/\s+/g,' ').trim()).filter(t=>t.length>=25);
+   const full=paragraphs.join('\n\n').slice(0,60000);
+   if(epoch===readerEpoch&&full.length>Math.max(100,fallback.length)){
+     writeParagraphs(full);$('readerNote').textContent='Текст со страницы издания.';
+   }
+ }catch(e){/* The publisher's feed stays readable offline and when direct access is restricted. */}
+}
+function closeReader(){
+ ++readerEpoch;$('reader').hidden=true;document.body.style.overflow='';
+ const trigger=document.body.contains(readerTrigger)?readerTrigger:Array.from(document.querySelectorAll('.read')).find(b=>b.dataset.link===readerLink);
+ if(trigger)trigger.focus();
+ readerLink='';readerTrigger=null;
+}
+
+let prefs=stored('sources.v1',{hidden:[],custom:[]});
+let catalog=defaults,addEpoch=0;
+function sourceName(id){const custom=prefs.custom.find(s=>s.id===id);return names[id]||(custom&&custom.name)||id;}
+function rebuildFeeds(){
+ feeds={};
+ Object.keys(catalog).forEach(id=>{if(!prefs.hidden.includes(id))feeds[id]=catalog[id];});
+ prefs.custom.forEach(s=>{feeds[s.id]=s.url;});
+}
+function publicUrl(input) {
+ const clean=safeUrl(input);if(!clean)return '';
+ const u=new URL(clean),host=u.hostname.toLowerCase().replace(/\.$/,'');
+ if(!host.includes('.')||/^[\d.]+$|:|\.(?:local|localhost|internal|invalid|test)$/.test(host)||u.port&&u.port!=='443')return '';
+ u.hash='';return u.href;
+}
+function remoteText(url,max){
+ return new Promise((resolve,reject)=>{
+   const xhr=new XMLHttpRequest();xhr.open('GET',url);xhr.timeout=12000;xhr.withCredentials=false;
+   xhr.onprogress=e=>{if(e.loaded>max)xhr.abort();};
+   xhr.onerror=xhr.ontimeout=xhr.onabort=()=>reject(Error('network'));
+   xhr.onload=()=>xhr.status>=200&&xhr.status<300&&xhr.responseText.length<=max?resolve(xhr.responseText):reject(Error('network'));
+   xhr.send();
+ });
+}
+async function loadSource(id,url,custom){
+ if(!custom){
+   const response=await fetch('/feed?id='+encodeURIComponent(id)+'&url='+encodeURIComponent(url),{cache:'no-store'});
+   if(!response.ok)throw Error('network');
+   return readFeed(await response.text(),id,null);
+ }
+ let xml;
+ try{xml=await remoteText(url,4000000);}
+ catch(e){
+   if(!custom.relay)throw e;
+   const addr='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url);
+   const value=JSON.parse(await remoteText(addr,4000000));
+   if(value.status!=='ok'||!value.feed||!Array.isArray(value.items))throw Error('network');
+   const rows=value.items.map(v=>makeRow({id,title:v.title,link:v.link,description:v.description,content:v.content,
+     date:v.pubDate&&v.pubDate.replace(' ','T')+'Z',image:v.thumbnail,category:(v.categories||[]).join(' ')},custom)).filter(Boolean);
+   return {name:plain(value.feed.title),rows};
+ }
+ return readFeed(xml,id,custom);
+}
+function changePrefs(next) {
+ if(!put('sources.v1',next)){alert('Не удалось сохранить список источников.');return false;}
+ prefs=next;rebuildFeeds();failed=failed.filter(id=>feeds[id]);return true;
+}
+function sourceRow(parent,id,active,custom){
+ const row=el('div','source'),info=el('div'),last=(cache[id]||{}).at;
+ info.appendChild(el('span','',sourceName(id)));
+ if(active)info.appendChild(el('small','',[(custom&&[custom.tab,custom.area].filter(Boolean).join(' · ')),failed.includes(id)?'Недоступен':last?timeLabel(last):'Ожидает загрузки'].filter(Boolean).join(' · ')));
+ const button=el('button','action',active?'Убрать':'Добавить');
+ button.setAttribute('aria-label',(active?'Убрать источник ':'Добавить источник ')+sourceName(id));
+ button.onclick=()=>{
+   const next={hidden:prefs.hidden.slice(),custom:prefs.custom.slice()};
+   if(custom)next.custom=next.custom.filter(s=>s.id!==id);
+   else if(active)next.hidden.push(id);
+   else next.hidden=next.hidden.filter(k=>k!==id);
+   if(!changePrefs(next))return;
+   if(active){delete cache[id];saveCache();render();}
+   else {render();refresh();}
+ };
+ row.append(info,button);parent.appendChild(row);
+}
+function showSources(){
+ const box=$('sources');box.textContent='';
+ if(!Object.keys(feeds).length)box.appendChild(el('p','subtle','Лента пуста. Добавьте источник.'));
+ Object.keys(feeds).forEach(id=>sourceRow(box,id,true,prefs.custom.find(s=>s.id===id)));
+ const inactive=Object.keys(catalog).filter(id=>prefs.hidden.includes(id));
+ if(inactive.length){box.appendChild(el('h3','','Доступные источники'));inactive.forEach(id=>sourceRow(box,id,false,null));}
+ $('reload').disabled=busy||!Object.keys(feeds).length;$('reload').textContent=busy?'Загрузка…':'Обновить ленту';
+}
+function formVisible(open){
+ ++addEpoch;$('sourceForm').reset();$('sourceForm').hidden=!open;$('startAdd').hidden=open;
+ $('submitSource').disabled=false;$('sourceMessage').textContent='';
+ if(open)$('feedUrl').focus();
+}
+async function submitSource(event){
+ event.preventDefault();
+ const epoch=++addEpoch,url=publicUrl($('feedUrl').value.trim()),notice=$('sourceMessage');
+ if(!url){notice.textContent='Укажите публичный HTTPS-адрес RSS или Atom.';return;}
+ if(Object.keys(feeds).some(id=>feeds[id]===url)){notice.textContent='Этот источник уже подключён.';return;}
+ const known=Object.keys(catalog).find(id=>catalog[id]===url);
+ if(known){
+   if(changePrefs({hidden:prefs.hidden.filter(id=>id!==known),custom:prefs.custom})){formVisible(false);render();refresh();}return;
+ }
+ const selected=$('feedSection').value.split(' · '),id='rss_'+Date.now().toString(36);
+ const s={id,url,tab:selected[0],area:selected[1]||'',relay:$('allowRelay').checked,name:$('feedName').value.trim()};
+ notice.textContent='Проверяем ленту…';$('submitSource').disabled=true;
+ try{
+   const result=await loadSource(id,url,s);
+   if(epoch!==addEpoch)return;
+   s.name=s.name||result.name||new URL(url).hostname;
+   result.rows.forEach(x=>{x.sourceName=s.name;});
+   if(!changePrefs({hidden:prefs.hidden,custom:prefs.custom.concat(s)}))return;
+   cache[id]={at:Date.now(),rows:result.rows};saveCache();formVisible(false);render();
+ }catch(e){
+   if(epoch===addEpoch)notice.textContent=e.message==='format'?'По этому адресу нет ленты RSS или Atom.':s.relay?'Не удалось прочитать ленту. Проверьте адрес и соединение.':'Издание не разрешило прямое чтение или недоступно. Проверьте адрес. Для публичной ленты можно разрешить RSS2JSON.';
+ }finally{if(epoch===addEpoch)$('submitSource').disabled=false;}
+}
+function saveCache(){
+ if(put('cache',cache))return;
+ // Keep the most recent stories for every active source when the WebView quota is reached.
+ for(const limit of [40,15,5]){
+   const compact={};Object.keys(feeds).forEach(id=>{if(cache[id])compact[id]={at:cache[id].at,rows:cache[id].rows.slice(0,limit)};});
+   if(put('cache',compact))return;
+ }
+}
+
+$('settings').innerHTML=icon('settings');$('live').innerHTML=icon('live')+'Лента';$('saved').innerHTML=icon('mark')+'Сохранённое';
+$('today').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+sections.forEach(name=>{let b=el('button','',name);b.onclick=()=>{tab=name;put('tab',tab);switchView('live');};$('tabs').appendChild(b);});
+$('live').onclick=()=>switchView('live');$('saved').onclick=()=>switchView('saved');$('settings').onclick=()=>{document.body.style.overflow='hidden';$('panel').hidden=false;updateStatus().then(showSources);$('close').focus();};
+$('close').onclick=closePanel;$('panel').onclick=e=>{if(e.target===$('panel'))closePanel();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('panel').hidden||!$('reader').hidden)){e.preventDefault();window.pressBack();}});
+$('reload').onclick=refresh;$('check').onclick=async()=>{await fetch('/update',{cache:'no-store'});setTimeout(updateStatus,300);};
+$('startAdd').onclick=()=>formVisible(true);$('cancelAdd').onclick=()=>{formVisible(false);$('startAdd').focus();};
+$('sourceForm').onsubmit=submitSource;$('closeReader').onclick=closeReader;$('reader').onclick=e=>{if(e.target===$('reader'))closeReader();};
+rebuildFeeds();render();updateStatus().then(refresh);setInterval(()=>{if(!document.hidden)refresh();},10*60000);
+
+function addAreaFilter(list){
+ const bar=el('div','controls');bar.style.cssText='padding:7px 0 0;gap:6px;';
+ ['Все','Россия','Мир'].forEach(name=>{
+  const b=el('button','',name);b.style.cssText='padding:4px 10px;font-size:13px;border-radius:4px;color:#005955;';
+  b.setAttribute('aria-pressed',String(name===area));if(name===area)b.style.background='#e4f0ed';
+  b.onclick=()=>{area=name;put('area',name);limit=24;render();};bar.appendChild(b);
+ });list.appendChild(bar);
+}
+
+</script></body></html>
