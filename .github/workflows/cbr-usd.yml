@@ -1,0 +1,37 @@
+name: Bank of Russia USD rate
+on:
+  schedule:
+    - cron: '7 * * * *'
+    - cron: '1 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cbr-usd.yml'
+      - 'scripts/update_cbr_usd.py'
+
+concurrency:
+  group: publish-cbr-usd
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read and verify official USD rates
+        run: python3 scripts/update_cbr_usd.py
+      - name: Publish changed rates
+        run: |
+          git add -- apps/usd-rub/cbr-usd.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update official USD/RUB rates from the Bank of Russia"
+          git pull --rebase origin main
+          git push origin HEAD:main
