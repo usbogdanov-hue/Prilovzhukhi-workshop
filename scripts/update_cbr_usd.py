@@ -70,8 +70,11 @@ def snapshot(today):
         if checked_daily(tomorrow) != (tomorrow, prices[tomorrow]):
             raise ValueError("Next effective rate has not been confirmed")
         through = tomorrow
+    # Keep one baseline for the weekly comparison plus every later effective rate.
+    # This also bounds the work of the interpreter in already-installed widgets.
+    baseline = max(d for d in prices if d <= today - timedelta(days=7))
     return {"source": BASE + "XML_daily.asp", "currency": "USD", "through": through.isoformat(),
-            "rates": [{"from": d.isoformat(), "value": prices[d]} for d in sorted(prices)]}
+            "rates": [{"from": d.isoformat(), "value": prices[d]} for d in sorted(prices) if d >= baseline]}
 
 
 def main():
