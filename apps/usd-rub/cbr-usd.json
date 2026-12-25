@@ -1,7 +1,7 @@
 {
   "source": "https://www.cbr.ru/scripts/XML_daily.asp",
   "currency": "USD",
-  "through": "2026-12-25",
+  "through": "2026-12-26",
   "rates": [
     {
       "from": "2026-12-18",
@@ -26,6 +26,10 @@
     {
       "from": "2026-12-25",
       "value": "82.0458"
+    },
+    {
+      "from": "2026-12-26",
+      "value": "81.9040"
     }
   ]
 }
